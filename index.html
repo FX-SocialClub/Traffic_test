@@ -1,0 +1,88 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BLACK ELEVEN · Тренажёр арбитражника</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0e10;color:#f5f6f8;font:16px/1.5 Arial,sans-serif;--g:#b4f854;--l:#303438;color-scheme:dark}main,header{width:min(1080px,92%);margin:auto}header,.row,nav button{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:78px;border-bottom:1px solid var(--l);font-weight:900;letter-spacing:-.6px}i{font:bold italic 31px Arial;color:var(--g);letter-spacing:-3px;margin-right:10px;vertical-align:middle}button,input,select,textarea{font:inherit;color:inherit;background:#101215;border:1px solid #393e42;border-radius:11px;padding:13px;width:100%}button{cursor:pointer;width:auto;font-size:14px;font-weight:600;background:transparent}button:hover, input:focus,select:focus{border-color:var(--g);outline:0}header button{padding:9px 14px}small,p,label,summary{color:#abb1ba}small{font-size:13px}section,article,aside,dialog{border:1px solid var(--l);border-radius:22px;background:#171a1d;padding:32px}section{position:relative;overflow:hidden;margin:30px 0 22px;background:radial-gradient(ellipse at 85% 50%,#2c3e23,transparent 52%),#161a18}svg{position:absolute;width:350px;right:1%;top:0;height:100%;pointer-events:none}section div{position:relative}b{color:var(--g)}.tag{font: bold 12px monospace;letter-spacing:1.5px;color:var(--g)}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-1.8px;margin:9px 0 16px;line-height:1.12}h2{letter-spacing:-.7px;font-size:28px;line-height:1.18;margin:14px 0}p{margin:10px 0 22px}.grid{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start;margin-bottom:60px}aside{padding:22px 16px}aside .row{padding:0 7px}progress{appearance:none;width:96%;margin:14px 2% 18px;height:5px;border:none;background:#373b40;border-radius:8px;overflow:hidden;accent-color:var(--g)}progress::-webkit-progress-bar{background:#373b40}progress::-webkit-progress-value{background:var(--g)}nav button{width:100%;justify-content:start;border-color:transparent;color:#b2b8bf;text-align:left;padding:12px 8px;margin-bottom:5px;overflow-wrap:anywhere}nav span{font:14px monospace;background:#282c30;padding:7px;border-radius:7px}button.on{background:#27321f;color:var(--g);border-color:#485c33}.on span,.cta{background:var(--g);color:#101509;border-color:transparent}.cta{padding:15px 23px;font-size:16px}.cta:hover{background:#cdfd85}.stats{display:flex;border:1px solid var(--l);background:#111316;border-radius:14px;margin:22px 0;flex-wrap:wrap}.stats div{flex:1;padding:16px}.stats div+div{border-left:1px solid var(--l)}strong{display:block;font-size:23px;margin-top:3px}label{display:block;font-size:14px;margin:14px 0}input,select,textarea{display:block;margin-top:6px;font-size:16px;color:white}summary{cursor:pointer;font-size:14px}details{margin:20px 0;color:#c7ccd0}dialog{width:min(480px,94%);color:white}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.bad{border-color:#ff897c}.muted{border:none;color:#adb3ba;padding:7px}#result{white-space:pre-line}article{min-width:0}textarea{resize:vertical}
+@media(max-width:850px){svg{opacity:.33;right:-110px}.grid{grid-template-columns:1fr;gap:14px}section,article,dialog{padding:21px}aside{padding:13px}nav{display:flex;overflow:auto}nav button{width:auto;white-space:nowrap;margin:0}progress{margin:9px 2%}section{margin:16px 0}header{height:64px}header button{font-size:12px}.stats div{padding:10px}.stats small{font-size:11px}strong{font-size:19px}.cta{padding:14px;font-size:15px}section small{display:block}h2{font-size:24px}}
+.choice{display:flex;align-items:center;text-align:left;width:100%;gap:15px;margin:10px 0;padding:16px;font-size:16px;overflow-wrap:anywhere}.choice span{font:15px monospace;color:#abb1ba}.choice:disabled{cursor:default;color:#a5abb0;border-color:#373b40}.choice.right{color:var(--g);background:#26321d;border-color:#83ad46}.choice.wrong{color:#ffac9e;background:#372321;border-color:#dc7768}details div{margin-top:10px;white-space:pre-line}article{overflow-wrap:anywhere}nav{position:relative}#result{overflow-wrap:anywhere}.picked{border-color:var(--g);background:#29341f}.picked span{color:var(--g)}.cta:disabled{opacity:.48;cursor:default}#card p{white-space:pre-line}.choice{line-height:1.45}.choice span{min-width:20px}</style>
+<header><div><i>XI</i> BLACK ELEVEN</div><button onclick="editor.showModal()">＋ Добавить задачу</button></header>
+<main><section><svg viewBox="0 0 350 220" aria-hidden="true" id="art"></svg><div><span class=tag>MEDIA BUYING　 /　 ПРАКТИКУМ</span><h1>Экономика трафика</h1>🇲🇽　Мексика　 <small>Цель за FTD　<b>$25–27</b>　 ·　 Лимит　<b>$30</b></small></div></section>
+<div class=grid><aside><div class=row><strong style="font-size:16px">Задачи</strong><small id=count></small></div><progress id=bar></progress><nav id=list></nav></aside>
+<article id=card></article></div></main>
+<dialog id=popup aria-labelledby=statusTitle><div class=row><span class=tag>РЕЗУЛЬТАТ</span><button class=muted onclick="popup.close()" aria-label="Закрыть">✕</button></div><h2 id=statusTitle></h2><p id=result></p><button class=cta id=next></button></dialog>
+<dialog id=editor><form id=add><div class=row><h2>Новая задача</h2><button type=button class=muted onclick="editor.close()">✕</button></div><small>Мексика · Тот же KPI · Три варианта ответа</small><label>Название<input required maxlength=45></label><label>Условие и вопрос<textarea required></textarea></label><label>Вариант A<input required></label><label>Вариант B<input required></label><label>Вариант C<input required></label><label>Правильный ответ<select><option>A</option><option>B</option><option>C</option></select></label><label>Формула<input required></label><label>Разбор решения<textarea required></textarea></label><p id=error></p><button class=cta>Добавить задачу</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+for(let j=0;j<56;j++){let t=j/55,r=130*(1-t)**2+24;$('art').innerHTML+='<ellipse transform="rotate(-12 175 110)" cx="175" cy="'+(49+132*t)+'" rx="'+r+'" ry="'+r*.24+'" fill="none" stroke="#b4f854" opacity="'+(.95-.65*t)+'"/>'}
+const base=['$1,30','50%','10%'], opts=['В цели','Выше цели, в пределах лимита','Выше лимита']
+let tasks=[
+['Цена депозита','Сколько стоит первый депозит?','Ты закупаешь установки в Мексике. Половина пользователей регистрируется, а каждый десятый из зарегистрированных делает первый депозит (FTD).',base,[['Стоимость FTD, $',26]],'Перемножь конверсии, чтобы узнать долю установок, которые приводят к депозиту.','50% × 10% = 5%. Один депозит приходится на 20 установок.\n20 × $1,30 = $26. Это в пределах цели.'],
+['Две кампании','Как изменится цена FTD?','На том же источнике трафик подорожал. В кампании A установка стоит $1,50, в B — $1,80. Рассчитай цену депозита и оцени каждую кампанию отдельно.', ['A / B','50%','10%'],[['A · Цена FTD, $',30],['A · Оценка KPI',1,opts],['B · Цена FTD, $',36],['B · Оценка KPI',2,opts]],'Раздели CPI каждой кампании на общую конверсию. Лимит $30 включён.','A · $1,50 ÷ 0,05 = $30. Это предел, выше цели.\nB · $1,80 ÷ 0,05 = $36. Это на $6 выше лимита.'],
+['Масштабирование','До какого CPI можно масштабироваться?','Конверсии стабильны. Найди максимальную цену установки для верхней границы цели и для лимита. Затем укажи первую цену с шагом в один цент, при которой лимит будет превышен.', ['?','50%','10%'],[['Максимальный CPI при FTD до $27, $',1.35],['Максимальный CPI при FTD до $30, $',1.5],['Первый CPI за пределами лимита, $',1.51]],'Умножь допустимую цену депозита на конверсию из установки в депозит.','Цели $25–27 соответствует CPI $1,25–1,35. Масштабируй до $1,35 при стабильной конверсии.\n$30 × 0,05 = $1,50. При $1,51 депозит уже стоит $30,20.'],
+['Просадка конверсии','Что изменилось за неделю?','Из-за сбоя на стороне продукта конверсия в регистрацию упала с 50% до 30%. CPI и конверсия в депозит прежние. Рассчитай обе цены без промежуточного округления.', ['$1,30','30%','10%'],[['Стоимость регистрации, $',4.33],['Стоимость FTD, $',43.33],['Оценка KPI',2,opts]],'Для регистрации раздели CPI на 0,30. Для депозита учти оба этапа сразу.','Регистрация · $1,30 ÷ 0,30 ≈ $4,33 вместо $2,60.\nДепозит · $1,30 ÷ (0,30 × 0,10) ≈ $43,33. Лимит превышен на $13,33.']]
+const formula='Цена FTD = CPI ÷ (CR установки в регистрацию × CR регистрации в депозит)'
+const answers=[
+[['$13','$26','$32,50'],1,formula],
+[['A — $30, на лимите. B — $36, выше лимита.','A — $25, в цели. B — $30, на лимите.','A — $27, в цели. B — $32,40, выше лимита.'],0,formula+' для каждой кампании отдельно.'],
+[['Цель до $1,25 · Лимит $1,35 · Превышение с $1,36','Цель до $1,35 · Лимит $1,49 · Превышение с $1,50','Цель до $1,35 · Лимит $1,50 · Превышение с $1,51'],2,'CPI = цена FTD × CR установки в регистрацию × CR регистрации в депозит.\nПервое превышение = предельный CPI + $0,01.'],
+[['Регистрация $3,25 · FTD $32,50 · Выше лимита','Регистрация $4,33 · FTD $43,33 · Выше лимита','Регистрация $2,60 · FTD $26 · В цели'],1,'Цена регистрации = CPI ÷ CR установки в регистрацию.\n'+formula]]
+tasks.forEach((t,j)=>t.splice(4,2,...answers[j]))
+let i=0,key='black11-mx-choice-v2',mem={},persist=true
+function get(k){try{return localStorage.getItem(key+k)??mem[k]}catch{persist=false;return mem[k]}}
+function put(k,v){mem[k]=v;try{localStorage.setItem(key+k,v)}catch{persist=false}}
+const tips='Инст2Деп = Инст2Рег × Рег2Деп. Подставь доли единицы.\nЦена FTD = CPI ÷ Инст2Деп.\nCPI в ноль = выплата × Инст2Деп.\nПрибыль за FTD = выплата − цена FTD.'
+tasks.push(
+['Выбор подходов','Какие подходы масштабировать?','Цель и выплата за FTD — $100. Все депозиты подтверждены, учитываем только расходы на рекламу. Рассчитай предельный CPI и цену FTD для каждого подхода. Отметь все подходы, которые приносят прибыль.', ['Разный','30%','15%'],
+['Chicken Road · CPI $2,50','Aviator · CPI $4,50','Plinko · CPI $3,50','Gates of Olympus · CPI $5,50'],5,tips,
+'30% × 15% = 4,5%. В ноль выходит $100 × 0,045 = $4,50 за установку. Для прибыли CPI должен быть ниже $4,50, максимум $4,49 с шагом в цент.\n\nЦена FTD и прибыль на депозит\nChicken Road — $55,56 (+$44,44)\nAviator — $100,00 ($0)\nPlinko — $77,78 (+$22,22)\nGates of Olympus — $122,22 (−$22,22)\n\nМасштабируй Chicken Road и Plinko.'],
+['Выбор продуктов','Какие продукты оставить?','После масштабирования CPI стабилизировался на $2,80. Цель и выплата за каждый FTD — $100. Других расходов нет. Рассчитай цену FTD по каждому продукту. Отметь все прибыльные продукты. Остальные оставь без отметки.',null,
+['Продукт A · Инст2Рег 30% · Рег2Деп 12%','Продукт B · Инст2Рег 25% · Рег2Деп 11%','Продукт C · Инст2Рег 28% · Рег2Деп 10%','Продукт D · Инст2Рег 32% · Рег2Деп 10%','Продукт E · Инст2Рег 20% · Рег2Деп 12%'],9,tips+'\nИнст2Деп в ноль = CPI ÷ выплата.',
+'В ноль выходит $2,80 ÷ $100 = 2,8%. Прибыль есть при Инст2Деп выше 2,8%.\n\nA · 30% × 12% = 3,6%\nFTD $77,78 · прибыль $22,22\n\nB · 25% × 11% = 2,75%\nFTD $101,82 · убыток $1,82\n\nC · 28% × 10% = 2,8%\nFTD $100,00 · в ноль\n\nD · 32% × 10% = 3,2%\nFTD $87,50 · прибыль $12,50\n\nE · 20% × 12% = 2,4%\nFTD $116,67 · убыток $16,67\n\nОставь A и D. У продукта C нет прибыли, B и E убыточны.'])
+const pair=j=>j===4||j===5,slot=j=>pair(j)?'scale-v2-'+j:'-'+(j>5?j-2:j),draft={}
+const banner=document.querySelector('section small'),original=banner.innerHTML
+function toggle(k){
+ if(answered(i))return
+ let a=draft[i]||(draft[i]=new Set())
+ if(a.has(k))a.delete(k)
+ else a.add(k)
+ draw(i)
+}
+function confirmPair(){
+ if(draft[i]?.size>0)choose([...draft[i]].reduce((v,k)=>v|(1<<k),0))
+}
+function pairs(){
+ const locked=answered(i),a=draft[i]||new Set(),mask=Number(get(slot(i))),right=tasks[i][5]
+ return '<small>'+(locked?'Ответ зафиксирован':'Можно менять выбор до подтверждения · Одна попытка')+'</small>'+tasks[i][4].map((v,k)=>{
+ const selected=locked?!!(mask&(1<<k)):a.has(k)
+ const cls=locked?(right&(1<<k)?'right':selected?'wrong':''):selected?'picked':''
+ return '<button class="choice '+cls+'" aria-pressed="'+selected+'" onclick="toggle('+k+')" '+(locked?'disabled':'')+'><span>'+(selected?'✓':'○')+'</span>'+esc(v)+(locked&&selected?' · Твой выбор':'')+'</button>'
+ }).join('')+(locked?'':'<button class=cta onclick="confirmPair()" '+(a.size>0?'':'disabled')+'>Подтвердить выбор</button>')
+}
+tasks.push(...JSON.parse(get('extra')||'[]'))
+const answered=j=>get(slot(j))!=null,correct=j=>Number(get(slot(j))??-1)===tasks[j][5]
+function draw(n){
+i=n
+banner.innerHTML=pair(i)?"Цель и выплата за FTD　<b>$100</b>":original
+let [name,title,q,stats,choices,right,hint,solution]=tasks[i],locked=answered(i),total=tasks.filter((_,j)=>answered(j)).length,score=tasks.filter((_,j)=>correct(j)).length
+$('count').textContent=total+' из '+tasks.length+' · Верно '+score
+$('bar').max
+=tasks.length;$('bar').value=total
+$('list').innerHTML=tasks.map((t,k)=>'<button class="'+(k===i?'on':'')+'" onclick="draw('+k+')"><span>'+(answered(k)?(correct(k)?"✓":"×"):String(k+1).padStart(2,'0'))+'</span>'+esc(t[0])+'</button>').join('')
+let active=$('list').querySelector('.on');$('list').scrollLeft=active.offsetLeft-$('list').offsetLeft
+$('card').innerHTML='<div class=tag>ЗАДАЧА '+String(i+1).padStart(2,'0')+(answered(i)?(correct(i)?"　✓ ВЕРНО":"　× ОШИБКА"):'')+'</div><h2>'+esc(title)+'</h2><p>'+esc(q)+'</p>'+(stats?'<div class=stats>'+stats.map((v,k)=>'<div><small>'+['CPI','Install → Reg','Reg → FTD'][k]+'</small><strong>'+v+'</strong></div>').join('')+'</div>':'')+'<details><summary>Подсказка · Формула</summary><div>'+esc(hint)+(i<4?'\nПодставляй конверсии в долях единицы.':'')+'</div></details>'+(pair(i)?pairs():'<small>'+(locked?'Ответ зафиксирован':'Одна попытка · Нажми на вариант, чтобы ответить')+'</small>'+choices.map((v,k)=>'<button class="choice '+(locked?k===right?'right':k===Number(get(slot(i)))?'wrong':'':'')+'" '+(locked?'disabled':'onclick="choose('+k+')"')+'><span>'+'ABC'[k]+'</span>'+esc(v)+(locked&&k===Number(get(slot(i)))?' · Твой ответ':'')+'</button>').join(''))+(locked?'<p>'+esc(solution)+'</p>'+(total===tasks.length?'<b>Итог · '+score+' из '+total+'</b>':'<button class=cta onclick="advance()">Следующая задача →</button>'):'')+(!persist?'<p>Хранилище недоступно. Ответы сохраняются только до закрытия или обновления страницы.</p>':'')
+}
+function advance(){let j=i;do{j=(j+1)%tasks.length;if(!answered(j)){draw(j);scrollTo(0,0);return}}while(j!==i)}
+function choose(k){
+if(answered(i)){draw(i);return}
+put(slot(i),String(k));draw(i)
+let t=tasks[i],ok=correct(i),end=tasks.every((_,j)=>answered(j))
+$('statusTitle').textContent=ok?'Правильно!':'Неправильно'
+$('statusTitle').style.color=ok?'#b4f854':'#ff897c'
+$('result').textContent=(pair(i)?'Верный выбор — '+t[4].filter((v,k)=>t[5]&(1<<k)).map(v=>v.split(' · ')[0]).join(' и '):'Верный ответ — '+'ABC'[t[5]]+'. '+t[4][t[5]])+'\n\n'+t[7]+(end?'\n\nИтог · '+tasks.filter((_,j)=>correct(j)).length+' из '+tasks.length:'')
+$('next').textContent=end?'Посмотреть итог':'Следующая задача →'
+$('next').onclick=()=>{$('popup').close();if(!end)advance()}
+$('popup').showModal()
+}
+$('add').onsubmit=e=>{e.preventDefault();let values=[...$('add').querySelectorAll('input,textarea,select')].map(x=>x.value.trim()),[a,b,c,d,f,g,h,l]=values
+if(values.some(x=>!x)||new Set([c,d,f]).size!==3)return $('error').textContent='Заполни все поля и укажи три разных варианта.'
+tasks.push([a,a,b,null,[c,d,f],'ABC'.indexOf(g),h,l]);put('extra',JSON.stringify(tasks.slice(6)));$('editor').close();$('add').reset();$('error').textContent='';draw(tasks.length-1)}
+draw(0)
+</script></html>
